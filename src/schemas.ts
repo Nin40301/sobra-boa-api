@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 // Schemas de validacao (Zod) usados pelas rotas da API.
-// Reconstruidos a partir das rotas e dos testes do projeto.
+// Reconstruidos a partir das rotas, do banco (db.ts) e dos testes do projeto.
 
 export const cadastroSchema = z.object({
   nome: z.string().min(2),
@@ -21,7 +21,7 @@ export const refreshSchema = z.object({
 
 export const estabelecimentoSchema = z.object({
   nome: z.string().min(2),
-  tipo: z.string().min(1),
+  tipo: z.enum(['padaria', 'cafeteria', 'confeitaria', 'emporio']),
   endereco: z.string().min(1),
   cidade: z.string().min(1),
   bairro: z.string().min(1),
